@@ -156,14 +156,14 @@
     iframe.height = '152';
     iframe.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
     iframe.title = box.getAttribute('data-title') || 'Spotify';
-    var knop = box.querySelector('.listen-card__play');
+    var knop = box.querySelector('.listen-row__play, .listen-card__play');
     if (knop) knop.remove();
     box.appendChild(iframe);
     box.classList.add('is-loaded');
   }
 
-  document.querySelectorAll('.listen-card[data-spotify]').forEach(function (box) {
-    var knop = box.querySelector('.listen-card__play');
+  document.querySelectorAll('.listen-row[data-spotify], .listen-card[data-spotify]').forEach(function (box) {
+    var knop = box.querySelector('.listen-row__play, .listen-card__play');
     if (knop) knop.addEventListener('click', function () { mountSpotify(box); });
   });
 
