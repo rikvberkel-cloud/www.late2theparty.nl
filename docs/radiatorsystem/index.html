@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Verborgen pagina: alleen via de URL. Niet linken, niet in sitemap.xml, llms.txt of robots.txt zetten. -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎧</text></svg>">
+
+  <title>REL Radiatorsystem · Yearly · vrijdag 8 januari</title>
+  <meta name="description" content="Het blokkenschema van REL Radiatorsystem op de yearly. Twee stages: RELDER en KAMPING.">
+  <meta property="og:title" content="REL Radiatorsystem · Yearly">
+  <meta property="og:description" content="Vrijdag 8 januari. Twee stages: RELDER en KAMPING.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:image" content="https://www.late2theparty.nl/radiatorsystem/deelbeeld.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1433ff">
+
+  <link rel="preload" href="outfit-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="radiatorsystem.css">
+</head>
+<body>
+  <a class="skip" href="#schema">Naar het blokkenschema</a>
+
+  <main>
+  <header class="hero">
+    <h1><span class="hero__rel">REL</span> <span class="hero__naam">Radiatorsystem</span></h1>
+    <div class="hero__rij">
+      <p class="hero__intro">Een warmtepomp draait het liefst op 35 graden. Daar beginnen we. Hoe later het wordt, hoe hoger de aanvoertemperatuur.</p>
+      <p class="hero__feit"><b>Yearly</b> Vrijdag 8 januari</p>
+      <p class="hero__feit"><b>20:00 tot 01:00</b> Twee stages</p>
+    </div>
+    <div class="regel">
+      <form class="thermostaat" id="thermostaat" hidden>
+        <label for="graden">Draai aan de thermostaat</label>
+        <input type="range" id="graden" min="35" max="90" step="5" value="35" aria-describedby="stand">
+        <output for="graden" id="aflezing">35&deg;</output>
+        <p id="stand">Vloerverwarming. Niks aan de hand.</p>
+      </form>
+      <p class="aftel" id="aftel" hidden></p>
+    </div>
+    <div class="ribben" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <section class="schema" id="schema" aria-label="Blokkenschema">
+    <!--
+      BLOKKENSCHEMA: elk blok is een uur, van boven naar beneden.
+      Naam bekend? Vervang "DJ volgt". blok--streep is een blok zonder programma.
+    -->
+    <div class="rooster">
+      <div class="uren" aria-hidden="true"><span><b>20:00</b></span><span>20:30</span><span><b>21:00</b></span><span>21:30</span><span><b>22:00</b></span><span>22:30</span><span><b>23:00</b></span><span>23:30</span><span><b>00:00</b></span><span>00:30</span><span><b>01:00</b></span></div>
+      <div class="stage stage--relder">
+        <h2>RELDER</h2>
+        <ol>
+          <li class="blok blok--streep">
+            <p class="naam">Nog koud</p>
+            <p class="sub">Wacht op een netaansluiting</p>
+            <p class="tijd">20:00 tot 21:00</p>
+          </li>
+          <li class="blok">
+            <p class="naam">DJ volgt</p>
+            <p class="sub"><a href="https://open.spotify.com/playlist/0wihgNsvUCuYe4vIcIEJX1" target="_blank" rel="noopener noreferrer">Italo Disco Gezello</a></p>
+            <p class="tijd">21:00 tot 22:00</p>
+          </li>
+          <li class="blok">
+            <p class="naam">DJ All-electric</p>
+            <p class="sub"><a href="https://open.spotify.com/playlist/3SSnkNHaZYFEnFsS2uNzvc" target="_blank" rel="noopener noreferrer">UK in je Garage</a></p>
+            <p class="tijd">22:00 tot 23:00</p>
+          </li>
+          <li class="blok">
+            <p class="naam">PAGMAN</p>
+            <p class="sub"><a href="https://open.spotify.com/playlist/6vOpbanOj8kMaIDSkkobG8" target="_blank" rel="noopener noreferrer">90' Bangers</a></p>
+            <p class="tijd">23:00 tot 00:00</p>
+          </li>
+          <li class="blok">
+            <p class="naam">DJ volgt</p>
+            <p class="sub"><a href="https://open.spotify.com/playlist/5kQzJcHHc57Rl9Vzh4SRj6" target="_blank" rel="noopener noreferrer">Beukers &amp; zagers</a></p>
+            <p class="tijd">00:00 tot 01:00</p>
+          </li>
+        </ol>
+      </div>
+      <div class="stage stage--kamping">
+        <h2>KAMPING</h2>
+        <ol>
+          <li class="blok">
+            <p class="naam">Luisteren</p>
+            <p class="sub">Platen met een goede COP</p>
+            <p class="tijd">20:00 tot 21:00</p>
+          </li>
+          <li class="blok">
+            <p class="naam">Relatieadvies van mevr. Megens</p>
+            <p class="sub">Ook voor hybride relaties</p>
+            <p class="tijd">21:00 tot 22:00</p>
+          </li>
+          <li class="blok">
+            <p class="naam">Op bezoek bij team beunhaas</p>
+            <p class="sub">Sterke verhalen van de bouwplaats</p>
+            <p class="sub">Laagdrempelig bijverdienen</p>
+            <p class="tijd">22:00 tot 23:00</p>
+          </li>
+          <li class="blok">
+            <p class="naam">Open podium</p>
+            <p class="sub">De subsidiepot is leeg</p>
+            <p class="tijd">23:00 tot 00:00</p>
+          </li>
+          <li class="blok">
+            <p class="naam">Waterpas doorzakken met Hanke</p>
+            <p class="sub">Tot de bel in het midden staat</p>
+            <p class="tijd">00:00 tot 01:00</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <p class="voorbehoud">Tik op een genre voor de playlist.</p>
+  </section>
+
+  <section class="grappen" aria-label="Huisregels">
+    <div class="loket">
+      <h2>Subsidieloket</h2>
+      <p>Vraag je SPUK LAAT op tijd aan!</p>
+      <p>ISDJ-subsidie trance 1 gaat om 02:00 uur open</p>
+      <form class="aanvraag" id="aanvraag" hidden>
+        <div class="veld"><label for="naam">Je naam of DJ-naam</label><input id="naam" type="text" maxlength="40" autocomplete="off" required></div>
+        <div class="veld"><label for="doel">Waar is het voor?</label>
+          <select id="doel">
+            <option>Isolatie tegen slechte muziek</option>
+            <option>Een warmtepomp voor in de booth</option>
+            <option>Ontluchten op de dansvloer</option>
+            <option>Verduurzaming van mijn danspassen</option>
+          </select></div>
+        <button type="submit">Vraag aan</button>
+      </form>
+      <div class="brief" id="brief" role="status"></div>
+    </div>
+    <p><b>Vol op de dansvloer?</b> Dat heet netcongestie. Dans buiten de piekuren.</p>
+    <p><b>Salderen kan niet meer</b> Na 01:00 lever je jezelf gratis terug.</p>
+  </section>
+
+  <section class="bio">
+    <p class="leus">Het speelkwartier van de energie&shy;transitie is voorbij.</p>
+    <div class="bio__tekst">
+      <h2>Achter de knoppen</h2>
+      <p>REL Radiatorsystem is het DJ-collectief van REL. Een huisband, maar dan net iets cooler. Overdag veroorzaken de mensen aan de knoppen netcongestie met de haastige uitrol van all-electric warmtepompen. 's Nachts zetten ze de elektronen om in decibellen.</p>
+    </div>
+  </section>
+  </main>
+
+  <footer><a href="../">DJ All-electric</a> <a href="../privacy/">Privacy</a></footer>
+  <script src="radiatorsystem.js"></script>
+</body>
+</html>
