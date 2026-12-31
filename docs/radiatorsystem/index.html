@@ -39,10 +39,18 @@
     </div>
     <div class="regel">
       <form class="thermostaat" id="thermostaat" hidden>
-        <label for="graden">Draai aan de thermostaat</label>
-        <input type="range" id="graden" min="35" max="90" step="5" value="35" aria-describedby="stand">
-        <output for="graden" id="aflezing">35&deg;</output>
-        <p id="stand">Vloerverwarming. Niks aan de hand.</p>
+        <div class="knop" id="knop">
+          <input type="range" id="graden" min="35" max="90" step="5" value="35">
+          <svg viewBox="0 0 240 240" aria-hidden="true">
+            <g id="schaal"></g>
+            <g id="draai"><circle cx="120" cy="120" r="80"/><rect x="115" y="42" width="10" height="26" rx="5"/></g>
+          </svg>
+          <output for="graden" id="aflezing">35&deg;</output>
+        </div>
+        <div>
+          <label for="graden">Draai aan de thermostaat</label>
+          <p id="stand">Vloerverwarming. Niks aan de hand.</p>
+        </div>
       </form>
       <p class="aftel" id="aftel" hidden></p>
     </div>

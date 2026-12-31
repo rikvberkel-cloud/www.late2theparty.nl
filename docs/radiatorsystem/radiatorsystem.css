@@ -18,7 +18,8 @@
 }
 
 *, *::before { box-sizing: border-box; }
-html { background: var(--grond); color: var(--tekst); transition: background-color .3s, color .3s; }
+html { background: var(--grond); color: var(--tekst); transition: background-color .12s; }
+main { overflow-x: clip; }
 body { margin: 0; font: 400 18px/1.45 Outfit, system-ui, sans-serif; overflow-x: hidden; }
 p, h1, h2 { margin: 0; }
 a { color: inherit; }
@@ -44,7 +45,7 @@ h1 span { display: block; margin-left: -.045em; font-size: 13.4cqw; line-height:
 
 /* Radiator die als equalizer beweegt, over de volle breedte */
 .ribben { display: flex; align-items: flex-end; gap: clamp(3px, .6vw, 10px); height: clamp(72px, 11vw, 150px); margin-top: clamp(24px, 4vw, 48px); border-bottom: 6px solid var(--accent); }
-.ribben i { flex: 1; height: 100%; border-radius: 6px 6px 0 0; background: var(--accent); transform-origin: bottom; transform: scaleY(.4); animation: eq calc(1.9s * var(--tempo)) ease-in-out infinite alternate; }
+.ribben i { flex: 1; height: 30%; border-radius: 6px 6px 0 0; background: var(--accent); transform-origin: bottom; transform: scaleY(.4); animation: eq calc(1.9s * var(--tempo)) ease-in-out infinite alternate; }
 .ribben i:nth-child(3n) { transform: scaleY(.75); animation-duration: calc(1.3s * var(--tempo)); }
 .ribben i:nth-child(4n+1) { transform: scaleY(.55); animation-duration: calc(2.3s * var(--tempo)); }
 .ribben i:nth-child(5n+2) { transform: scaleY(1); animation-duration: calc(1.6s * var(--tempo)); }
@@ -52,32 +53,66 @@ h1 span { display: block; margin-left: -.045em; font-size: 13.4cqw; line-height:
 @keyframes eq { to { transform: scaleY(.18); } }
 
 /* Thermostaat en aftellen */
-.regel { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; align-items: end; margin: clamp(24px, 3vw, 40px) var(--rand) 0; }
+.regel { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; align-items: center; margin: clamp(24px, 3vw, 40px) var(--rand) 0; }
 .regel [hidden], .loket [hidden] { display: none; }
-.thermostaat { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; align-items: center; }
-.thermostaat label { grid-column: 1 / -1; font-weight: 900; font-size: 20px; letter-spacing: -.02em; }
-.thermostaat output { min-width: 2.1em; text-align: right; font-weight: 900; font-size: clamp(38px, 4.4vw, 56px); line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.thermostaat p { grid-column: 1 / -1; min-height: 1.45em; }
-input[type=range] { width: 100%; height: 44px; margin: 0; background: none; appearance: none; -webkit-appearance: none; cursor: grab; }
-input[type=range]::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: var(--accent); }
-input[type=range]::-moz-range-track { height: 12px; border-radius: 6px; background: var(--accent); }
-input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -10px; border: 6px solid var(--grond); outline: 4px solid var(--tekst); border-radius: 50%; background: var(--tekst); }
-input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 6px solid var(--grond); outline: 4px solid var(--tekst); border-radius: 50%; background: var(--tekst); }
+.thermostaat { display: grid; grid-template-columns: clamp(190px, 21vw, 260px) 1fr; gap: 16px clamp(16px, 2.4vw, 32px); align-items: center; }
+.thermostaat label { font-weight: 900; font-size: 20px; line-height: 1.15; letter-spacing: -.02em; }
+.thermostaat p { min-height: 5.8em; margin-top: 8px; }
+.knop { position: relative; border-radius: 50%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.knop:active { cursor: grabbing; }
+.knop:has(:focus-visible) { outline: 3px solid var(--tekst); outline-offset: 4px; }
+.knop input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.knop svg { display: block; width: 100%; }
+.knop text { fill: var(--tekst); font-size: 17px; text-anchor: middle; dominant-baseline: central; }
+.knop .aan { fill: var(--accent); font-weight: 900; font-size: 21px; }
+#draai { transform-origin: 120px 120px; transition: transform .15s; }
+#draai circle { fill: var(--accent); stroke: var(--accent); stroke-width: 9; stroke-dasharray: 7.02 7.02; }
+#draai rect { fill: var(--op-accent); }
+.knop output { position: absolute; inset: 0; display: grid; place-items: center; padding-left: .2em; pointer-events: none; color: var(--op-accent); font-weight: 900; font-size: clamp(44px, 5vw, 62px); line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .aftel { font-weight: 900; font-size: clamp(24px, 3vw, 38px); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
 
-/* Hoe hoger de stand, hoe sneller en schever. Op stand 4 draaien de kleuren om. */
-[data-stand="1"] { --tempo: 1; }
-[data-stand="2"] { --tempo: .6; }
-[data-stand="3"] { --tempo: .42; }
-[data-stand="4"] { --tempo: .32; --grond: var(--rave-groen); --tekst: #000; --accent: var(--rave-blauw); --op-accent: #fff; }
-.blok .naam, h1 span { transition: transform .3s; }
-[data-stand="2"] .blok:nth-child(odd) .naam, [data-stand="3"] .blok:nth-child(odd) .naam { transform: rotate(-3deg); }
-[data-stand="3"] .blok:nth-child(even) .naam { transform: rotate(3deg); }
-[data-stand="4"] .blok .naam { animation: dans .7s ease-in-out infinite alternate; }
-[data-stand="4"] .blok:nth-child(even) .naam { animation-direction: alternate-reverse; }
-[data-stand="3"] .hero__naam { transform: skewX(-6deg); }
-[data-stand="4"] .hero__naam { transform: skewX(-12deg); }
+/* Elke stap van 5 graden voegt iets toe. .vanaf-NN blijft staan als je hoger draait,
+   [data-graden="NN"] geldt alleen op die stand. */
+.blok .naam, .blok, h1 span, .schema { transition: transform .3s; }
+.ribben i { transition: height .4s; }
+/* 40: de radiator komt op gang */
+.vanaf-40 { --tempo: .9; }
+.vanaf-40 .ribben i { height: 100%; }
+/* 45: het blauw van REL */
+[data-graden="45"], [data-graden="50"] { --grond: var(--blauw); --tekst: #000; --accent: var(--lichtblauw); }
+[data-graden="45"] .grappen > p, [data-graden="50"] .grappen > p { background: #fff; }
+/* 50: de namen gaan scheef */
+.vanaf-50 .blok:nth-child(odd) .naam { transform: rotate(-4deg); }
+.vanaf-50 .blok:nth-child(even) .naam { transform: rotate(4deg); }
+/* 55: licht aan */
+[data-graden="55"], [data-graden="60"] { --grond: var(--lichtgroen); --tekst: #000; --accent: var(--rave-blauw); --op-accent: #fff; }
+/* 60: de titel leunt voorover en de radiator gaat harder */
+.vanaf-60 { --tempo: .55; }
+.vanaf-60 h1 span { transform: skewX(-10deg); }
+/* 65: jaren negentig, zwart met een open letter */
+[data-graden="65"], [data-graden="70"] { --grond: #000; }
+[data-graden="65"] .hero__naam, [data-graden="70"] .hero__naam { color: var(--grond); -webkit-text-stroke: .05em var(--accent); paint-order: stroke fill; }
+/* 70: de blokken schuiven uit het rooster */
+.vanaf-70 .blok:nth-child(odd) { transform: translateX(-6px) rotate(-1deg); }
+.vanaf-70 .blok:nth-child(even) { transform: translateX(6px) rotate(1deg); }
+/* 75: de warmtescan */
+[data-graden="75"], [data-graden="80"] { --grond: #2b0a57; --accent: #ff9a1f; }
+[data-graden="75"] .ribben i, [data-graden="80"] .ribben i { background: linear-gradient(#fff36b, #ff9a1f 35%, #f0256b 70%, #6a1bb3); }
+[data-graden="75"] .hero__naam, [data-graden="80"] .hero__naam { color: transparent; background: linear-gradient(90deg, #ff4d8d, #ff9a1f 35%, #fff36b 60%, #ff9a1f 80%, #ff4d8d); -webkit-background-clip: text; background-clip: text; }
+/* 80: iedereen danst */
+.vanaf-80 { --tempo: .4; }
+.vanaf-80 .blok .naam { animation: dans .7s ease-in-out infinite alternate; }
+.vanaf-80 .blok:nth-child(even) .naam { animation-direction: alternate-reverse; }
+/* 85: overdruk, de kleuren draaien om */
+[data-graden="85"], [data-graden="90"] { --grond: var(--rave-groen); --tekst: #000; --accent: var(--rave-blauw); --op-accent: #fff; }
+/* 90: alles beweegt. Rustig tempo, dus geen geflits. */
+.vanaf-90 { --tempo: .3; }
+.vanaf-90 .hero__rel { animation: spring .6s ease-in-out infinite alternate; }
+.vanaf-90 .hero__naam { animation: spring .6s ease-in-out -.6s infinite alternate; }
+.vanaf-90 .knop svg { animation: dans .5s ease-in-out infinite alternate; }
+.vanaf-90 .schema { transform: rotate(-2deg); }
 @keyframes dans { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes spring { from { transform: skewX(-12deg); } to { transform: skewX(8deg); } }
 
 /* ---------- Blokkenschema ---------- */
 /* Een kolom per stage, een blok per uur, lijnen per half uur */
@@ -91,7 +126,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 6px sol
 .uren span::before { content: ""; position: absolute; left: 0; right: 0; height: 1px; margin-top: -6px; background: var(--tekst); }
 
 .stage { position: relative; min-width: 0; }
-.stage h2 { position: sticky; top: 0; z-index: 1; height: calc(var(--kop) - 6px); margin: 0; padding-top: 10px; background: var(--grond); transition: background-color .3s; font-weight: 900; font-size: clamp(27px, 5vw, 64px); line-height: 1; letter-spacing: -.035em; text-align: center; }
+.stage h2 { position: sticky; top: 0; z-index: 1; height: calc(var(--kop) - 6px); margin: 0; padding-top: 10px; background: var(--grond); transition: background-color .12s; font-weight: 900; font-size: clamp(27px, 5vw, 64px); line-height: 1; letter-spacing: -.035em; text-align: center; }
 .stage ol { margin: 0; padding: 0; list-style: none; }
 
 .blok { display: flex; flex-direction: column; align-items: center; justify-content: center; height: var(--uur); padding: 8px; text-align: center; border-top: 1px solid var(--tekst); }
@@ -149,5 +184,5 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 6px sol
 }
 footer { background: #000; color: #fff; display: flex; justify-content: space-between; gap: 16px; padding: 28px var(--rand); font-size: 16px; }
 
-@media (prefers-reduced-motion: reduce) { .ribben i, [data-stand] .blok .naam { animation: none; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ribben i, .blok .naam, h1 span, .knop svg { animation: none !important; } * { transition: none !important; } }
 @media (min-width: 761px) { .naam { font-size: clamp(22px, 3vw, 36px); } }
