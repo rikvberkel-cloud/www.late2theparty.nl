@@ -5,22 +5,65 @@
   var $ = function (id) { return document.getElementById(id); };
   var root = document.documentElement;
 
-  /* ---------- Thermostaat ---------- */
-  var standen = [
-    [35, 'Vloerverwarming. Niks aan de hand.'],
-    [50, 'Op temperatuur. De eerste jassen gaan uit.'],
-    [65, 'Zo stookten we in de jaren negentig.'],
-    [75, 'De buren hebben een warmtescan aangevraagd.'],
-    [85, 'Overdruk. Isoleren was goedkoper geweest.']
+  /* ---------- Thermostaat ----------
+     Elke stap van 5 graden heeft een eigen tekst hier en een eigen effect in de CSS. */
+  var MIN = 35, STAP = 5, BOOG = 270;
+  var teksten = [
+    'Vloerverwarming. Niks aan de hand.',
+    'De radiator begint te tikken. Hij zit bijna in de maat.',
+    'De eerste jas gaat uit.',
+    'Op temperatuur. Niemand staat nog recht.',
+    'De warmtepomp zucht. Licht aan, even kijken.',
+    'De legionella is dood. De dansvloer leeft nog.',
+    'Zo stookten we in de jaren negentig.',
+    'De leidingen zetten uit. De blokken ook.',
+    'De buren hebben een warmtescan aangevraagd.',
+    'Iedereen beweegt. Dat scheelt weer bijverwarmen.',
+    'Overdruk. Isoleren was goedkoper geweest.',
+    'De ketel danst mee. Bel de installateur.'
   ];
+  var schaal = teksten.map(function (_, i) {
+    var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    var hoek = (i / (teksten.length - 1) * BOOG - BOOG / 2) * Math.PI / 180;
+    t.setAttribute('x', (120 + 104 * Math.sin(hoek)).toFixed(1));
+    t.setAttribute('y', (120 - 104 * Math.cos(hoek)).toFixed(1));
+    t.textContent = MIN + i * STAP;
+    $('schaal').appendChild(t);
+    return t;
+  });
   function stook() {
-    var g = Number($('graden').value), i = 0;
-    standen.forEach(function (s, n) { if (g >= s[0]) { i = n; } });
-    root.dataset.stand = i;
+    var g = Number($('graden').value), nu = (g - MIN) / STAP;
+    root.dataset.graden = g;
+    schaal.forEach(function (t, i) {
+      t.classList.toggle('aan', i === nu);
+      root.classList.toggle('vanaf-' + (MIN + i * STAP), i <= nu);
+    });
+    $('draai').style.transform = 'rotate(' + (nu / (teksten.length - 1) * BOOG - BOOG / 2) + 'deg)';
     $('aflezing').textContent = g + '\u00b0';
-    $('stand').textContent = standen[i][1];
-    $('graden').setAttribute('aria-valuetext', g + ' graden');
+    $('stand').textContent = teksten[nu];
+    $('graden').setAttribute('aria-valuetext', g + ' graden. ' + teksten[nu]);
   }
+  /* Draaien: de knop volgt je vinger. Een sprong over de opening onderin telt niet mee. */
+  function draai(e, tik) {
+    var r = $('knop').getBoundingClientRect();
+    var x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+    if (Math.hypot(x, y) < r.width * .12) { return; }
+    var hoek = Math.max(-BOOG / 2, Math.min(BOOG / 2, Math.atan2(x, -y) * 180 / Math.PI));
+    var g = MIN + Math.round((hoek + BOOG / 2) / BOOG * (teksten.length - 1)) * STAP;
+    if (g === Number($('graden').value) || (!tik && Math.abs(g - $('graden').value) > 25)) { return; }
+    $('graden').value = g;
+    stook();
+  }
+  $('knop').addEventListener('pointerdown', function (e) {
+    if (e.button) { return; }
+    e.preventDefault();
+    $('knop').setPointerCapture(e.pointerId);
+    $('graden').focus({ preventScroll: true, focusVisible: false });
+    draai(e, true);
+  });
+  $('knop').addEventListener('pointermove', function (e) {
+    if ($('knop').hasPointerCapture(e.pointerId)) { draai(e, false); }
+  });
   $('thermostaat').hidden = false;
   $('thermostaat').addEventListener('submit', function (e) { e.preventDefault(); });
   $('graden').addEventListener('input', stook);
