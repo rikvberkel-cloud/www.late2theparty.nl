@@ -32,7 +32,8 @@ a { color: inherit; }
 
 /* ---------- Hero ---------- */
 .hero { padding-top: clamp(28px, 4vw, 56px); }
-h1, .hero__rij { margin-inline: var(--rand); }
+.hero__boven { margin-bottom: clamp(12px, 1.6vw, 22px); font-weight: 900; font-size: clamp(20px, 2.6vw, 34px); line-height: 1.1; letter-spacing: -.025em; }
+.hero__boven, h1, .hero__rij { margin-inline: var(--rand); }
 h1 { container-type: inline-size; font-weight: 900; letter-spacing: -.045em; }
 h1 span { display: block; margin-left: -.045em; font-size: 13.4cqw; line-height: .82; white-space: nowrap; }
 .hero__naam { padding-bottom: .16em; color: var(--accent); }
@@ -182,7 +183,10 @@ h1 span { display: block; margin-left: -.045em; font-size: 13.4cqw; line-height:
   .hero__intro { grid-column: 1 / -1; order: 1; }
   .grappen, .loket, .bio, .regel, .aanvraag { grid-template-columns: 1fr; }
 }
-footer { background: #000; color: #fff; display: flex; justify-content: space-between; gap: 16px; padding: 28px var(--rand); font-size: 16px; }
+footer { background: #000; color: #fff; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 28px var(--rand); font-size: 16px; }
+
+.afzender { flex: 1 0 100%; margin-bottom: 20px; padding-top: 28px; border-top: 3px solid var(--rave-groen); font-size: clamp(18px, 1.8vw, 22px); line-height: 1.35; }
+.afzender b { display: block; font-weight: 900; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.1; letter-spacing: -.025em; margin-bottom: 8px; }
 
 @media (prefers-reduced-motion: reduce) { .ribben i, .blok .naam, h1 span, .knop svg { animation: none !important; } * { transition: none !important; } }
 @media (min-width: 761px) { .naam { font-size: clamp(22px, 3vw, 36px); } }
